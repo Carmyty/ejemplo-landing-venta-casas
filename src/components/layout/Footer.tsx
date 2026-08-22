@@ -1,0 +1,67 @@
+import { Link } from 'react-router-dom'
+import { navLinks, site } from '@/data/site'
+import { getWhatsAppUrl } from '@/lib/whatsapp'
+import { Container } from '@/components/ui/Container'
+
+export function Footer() {
+  return (
+    <footer className="bg-navy text-warm">
+      <Container className="grid gap-12 py-16 md:grid-cols-12 md:gap-8 md:py-24">
+        <div className="md:col-span-5">
+          <p className="font-serif text-5xl tracking-[0.12em] md:text-6xl">{site.name.toUpperCase()}</p>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-warm/70">
+            Arquitectura residencial contemporánea. Espacios diseñados para habitar con calma, luz y
+            precisión.
+          </p>
+        </div>
+
+        <div className="md:col-span-3">
+          <p className="eyebrow text-sand">Navegar</p>
+          <ul className="mt-5 flex flex-col gap-3 text-sm">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link to={link.href} className="text-warm/80 transition-colors hover:text-teal-light">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-4">
+          <p className="eyebrow text-sand">Estudio</p>
+          <ul className="mt-5 flex flex-col gap-3 text-sm text-warm/80">
+            <li>{site.city}</li>
+            <li>
+              <a href={`mailto:${site.email}`} className="transition-colors hover:text-teal-light">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${site.phoneDisplay}`} className="transition-colors hover:text-teal-light">
+                {site.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="transition-colors hover:text-teal-light"
+              >
+                WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+      </Container>
+
+      <div className="border-t border-warm/10">
+        <Container className="flex flex-col gap-3 py-6 text-xs tracking-wide text-warm/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.legalName}. Demo de presentación.</p>
+          <p>Arquitectura. Espacio. Confort. Experiencia.</p>
+        </Container>
+      </div>
+    </footer>
+  )
+}
