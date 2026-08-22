@@ -23,7 +23,7 @@ export function imageSrcSet(url: string, widths: number[] = [640, 960, 1280, 160
 }
 
 export function formatBathrooms(value: number): string {
-  return Number.isInteger(value) ? String(value).padStart(2, '0') : value.toFixed(1)
+  return Number.isInteger(value) ? String(value) : value.toFixed(1)
 }
 
 export function formatArea(value: number): string {
