@@ -59,7 +59,7 @@ export const horizonte: Property = {
       height: 1500,
     },
     {
-      src: 'https://images.unsplash.com/photo-1600047509117-3cb1e12e3684?auto=format&fit=crop&q=80',
+      src: 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&q=80',
       alt: 'Terraza de Residence Horizonte al atardecer',
       width: 1600,
       height: 1067,

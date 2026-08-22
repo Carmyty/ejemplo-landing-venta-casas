@@ -65,7 +65,7 @@ export const aurora: Property = {
       height: 1067,
     },
     {
-      src: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdbc?auto=format&fit=crop&q=80',
+      src: 'https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&q=80',
       alt: 'Fachada lateral de Residence Aurora al atardecer',
       width: 1600,
       height: 1067,

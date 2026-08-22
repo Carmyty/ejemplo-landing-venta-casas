@@ -28,14 +28,14 @@ export const nebula: Property = {
     height: 1600,
   },
   introImage: {
-    src: 'https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&q=80',
+    src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80',
     alt: 'Doble altura de Residence Nébula con escalera escultórica',
     width: 1600,
     height: 2000,
   },
   gallery: [
     {
-      src: 'https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&q=80',
+      src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80',
       alt: 'Interior de doble altura de Residence Nébula',
       width: 1600,
       height: 1067,

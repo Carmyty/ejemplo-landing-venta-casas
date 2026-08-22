@@ -98,14 +98,14 @@ export const homeHeroImage = {
 }
 
 export const manifestoImage = {
-  src: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdbc?auto=format&fit=crop&q=80',
+  src: 'https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&q=80',
   alt: 'Detalle arquitectónico de una fachada residencial contemporánea al atardecer',
   width: 1600,
   height: 2000,
 }
 
 export const aboutHeroImage = {
-  src: 'https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&q=80',
+  src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80',
   alt: 'Interior de doble altura con escalera escultórica y luz cenital',
   width: 1920,
   height: 1280,
