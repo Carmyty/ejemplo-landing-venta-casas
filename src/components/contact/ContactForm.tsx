@@ -56,10 +56,10 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="border-t border-navy/10 pt-10">
-        <p className="eyebrow text-teal">Mensaje enviado</p>
-        <h3 className="mt-4 font-serif text-4xl text-navy">Gracias. Te contactaremos a la brevedad.</h3>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-slate">
+      <div className="border-t border-charcoal/10 pt-10">
+        <p className="eyebrow text-muted">Mensaje enviado</p>
+        <h3 className="mt-4 font-serif text-4xl text-charcoal">Gracias. Te contactaremos a la brevedad.</h3>
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
           Esta es una demostración. En un entorno real, tu mensaje se enviaría al estudio para
           coordinar una visita.
         </p>

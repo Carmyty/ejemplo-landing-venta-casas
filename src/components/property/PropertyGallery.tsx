@@ -35,7 +35,7 @@ export function PropertyGallery({ images, name }: { images: MediaImage[]; name: 
     <section className="bg-warm py-24 md:py-32">
       <Container>
         <Reveal className="mb-12">
-          <RevealItem as="p" className="eyebrow text-teal">
+          <RevealItem as="p" className="eyebrow text-muted">
             Galería
           </RevealItem>
           <RevealItem as="h2" className="mt-4 font-serif text-4xl md:text-6xl">
@@ -102,7 +102,7 @@ function Lightbox({
     <AnimatePresence>
       {image && index !== null ? (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/92 p-4 md:p-10"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-dark/92 p-4 md:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

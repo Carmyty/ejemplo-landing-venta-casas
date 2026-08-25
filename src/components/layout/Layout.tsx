@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { useLenis } from '@/hooks/useLenis'
 import { ScrollTrigger } from '@/lib/gsap'
+import { LenisContext } from '@/lib/lenis-context'
 
 function PageFallback() {
   return <div className="min-h-[70svh] bg-warm" aria-live="polite" aria-busy="true" />
@@ -24,10 +25,10 @@ export function Layout() {
   }, [location.pathname, lenisRef])
 
   return (
-    <>
+    <LenisContext.Provider value={lenisRef}>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-navy focus:px-4 focus:py-2 focus:text-warm"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-charcoal focus:px-4 focus:py-2 focus:text-warm"
       >
         Saltar al contenido
       </a>
@@ -39,6 +40,6 @@ export function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </LenisContext.Provider>
   )
 }

@@ -3,25 +3,27 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { useMagnetic } from '@/hooks/useMagnetic'
 
-type ButtonVariant = 'primary' | 'secondary' | 'light' | 'ghost' | 'outline'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'light' | 'outline' | 'dark'
 type ButtonSize = 'md' | 'lg'
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-navy text-warm hover:bg-teal border border-transparent',
+    'bg-charcoal text-warm border border-transparent mouse-hover:bg-dark',
   secondary:
-    'bg-transparent text-navy border border-navy/20 hover:border-teal hover:text-teal',
-  light:
-    'bg-warm text-navy hover:bg-white border border-transparent',
+    'bg-transparent text-charcoal border border-charcoal/25 mouse-hover:border-charcoal',
   ghost:
-    'bg-transparent text-current border border-transparent hover:text-teal',
+    'bg-transparent text-current border border-transparent mouse-hover:text-bronze',
+  light:
+    'bg-warm text-charcoal border border-transparent mouse-hover:bg-white',
   outline:
-    'bg-transparent text-warm border border-warm/35 hover:border-teal-light hover:text-teal-light',
+    'bg-transparent text-warm border border-warm/40 mouse-hover:border-warm',
+  dark:
+    'bg-dark text-warm border border-transparent mouse-hover:bg-charcoal',
 }
 
 const sizes: Record<ButtonSize, string> = {
-  md: 'h-12 px-6 text-sm',
-  lg: 'h-14 px-8 text-sm',
+  md: 'min-h-11 px-6 text-sm',
+  lg: 'min-h-14 px-8 text-sm',
 }
 
 interface SharedProps {
@@ -46,7 +48,7 @@ interface ButtonLinkProps extends SharedProps {
 }
 
 const baseClass =
-  'group inline-flex items-center justify-center gap-3 rounded-none font-medium tracking-[0.14em] uppercase transition-colors duration-500'
+  'group inline-flex items-center justify-center gap-3 rounded-none font-medium tracking-[0.12em] uppercase transition-colors duration-500'
 
 function Content({ children, arrow }: { children: React.ReactNode; arrow?: boolean }) {
   return (
@@ -69,7 +71,7 @@ export function Button({
   variant = 'primary',
   size = 'md',
   arrow,
-  magnetic = true,
+  magnetic = false,
   type = 'button',
   disabled,
   onClick,
@@ -97,7 +99,7 @@ export function ButtonLink({
   variant = 'primary',
   size = 'md',
   arrow,
-  magnetic = true,
+  magnetic = false,
   to,
   href,
   external,

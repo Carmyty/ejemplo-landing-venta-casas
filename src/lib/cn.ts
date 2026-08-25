@@ -29,3 +29,16 @@ export function formatBathrooms(value: number): string {
 export function formatArea(value: number): string {
   return new Intl.NumberFormat('es-MX').format(value)
 }
+
+export function formatRooms(value: number): string {
+  return `${value} ${value === 1 ? 'recámara' : 'recámaras'}`
+}
+
+export function formatBathLabel(value: number): string {
+  const label = value === 1 ? 'baño' : 'baños'
+  return `${formatBathrooms(value)} ${label}`
+}
+
+export function formatAreaLabel(value: number): string {
+  return `${formatArea(value)} m²`
+}

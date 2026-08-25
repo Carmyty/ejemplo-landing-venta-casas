@@ -1,9 +1,8 @@
 import { useGSAP } from '@gsap/react'
 import { useRef } from 'react'
-import { imageReveal, parallax } from '@/lib/animations'
+import { imageReveal } from '@/lib/animations'
 import { LazyImage } from '@/components/ui/LazyImage'
 import { cn } from '@/lib/cn'
-import { useIsDesktop } from '@/hooks/useMediaQuery'
 
 interface ImageRevealProps {
   src: string
@@ -24,10 +23,8 @@ export function ImageReveal({
   className,
   sizes,
   priority,
-  withParallax = false,
 }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const isDesktop = useIsDesktop()
 
   useGSAP(
     () => {
@@ -37,11 +34,8 @@ export function ImageReveal({
       if (wrapper && image) {
         imageReveal(wrapper, image, ref.current)
       }
-      if (withParallax && isDesktop && image) {
-        parallax(image, ref.current, 70)
-      }
     },
-    { scope: ref, dependencies: [isDesktop, withParallax, src] },
+    { scope: ref, dependencies: [src] },
   )
 
   return (
@@ -55,7 +49,7 @@ export function ImageReveal({
           sizes={sizes}
           priority={priority}
           className="h-full w-full"
-          imgClassName="h-full w-full scale-105 object-cover will-change-transform"
+          imgClassName="h-full w-full object-cover"
         />
       </div>
     </div>

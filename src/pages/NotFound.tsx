@@ -12,11 +12,11 @@ export function NotFoundPage() {
   return (
     <div className="flex min-h-svh items-center bg-warm pt-24">
       <Container className="py-24">
-        <p className="eyebrow text-teal">404</p>
+        <p className="eyebrow text-muted">404</p>
         <h1 className="mt-5 max-w-2xl font-serif text-5xl md:text-7xl">
           Esta página no forma parte de la colección.
         </h1>
-        <p className="mt-6 max-w-md text-slate">
+        <p className="mt-6 max-w-md text-muted">
           El recinto que buscas no existe o fue movido. Vuelve al inicio o explora las residencias
           disponibles.
         </p>

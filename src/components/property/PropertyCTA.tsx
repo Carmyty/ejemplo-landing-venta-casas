@@ -5,7 +5,7 @@ import type { Property } from '@/types/property'
 
 export function PropertyCTA({ property }: { property: Property }) {
   return (
-    <section className="relative min-h-[70vh] overflow-hidden">
+    <section className="relative min-h-[70vh] overflow-hidden bg-dark">
       <LazyImage
         src={property.heroImage.src}
         alt={property.heroImage.alt}
@@ -15,16 +15,14 @@ export function PropertyCTA({ property }: { property: Property }) {
         imgClassName="h-full w-full object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-navy/75" />
-      <div className="relative z-10 flex min-h-[70vh] flex-col justify-end px-5 py-20 md:px-8 lg:px-12 xl:px-16">
-        <p className="eyebrow text-sand">{property.name}</p>
+      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-dark/15" />
+      <div className="relative z-10 flex min-h-[70vh] flex-col justify-end px-5 pb-28 pt-20 md:px-8 md:pb-20 lg:px-12 xl:px-16">
+        <p className="eyebrow text-stone">{property.name}</p>
         <h2 className="mt-5 max-w-3xl font-serif text-[clamp(2.8rem,7vw,6rem)] text-warm">
-          Descubre tu
-          <span className="italic"> próximo hogar.</span>
+          Conoce esta residencia en persona.
         </h2>
         <p className="mt-5 max-w-md text-sm text-warm/75">
-          Solicita una visita o escribe por WhatsApp para recibir información detallada de esta
-          residencia.
+          Agenda una visita o escribe por WhatsApp para recibir detalles de {property.name}.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ButtonLink
@@ -33,7 +31,7 @@ export function PropertyCTA({ property }: { property: Property }) {
             size="lg"
             arrow
           >
-            Agenda una visita
+            Agendar visita
           </ButtonLink>
           <ButtonLink
             href={getWhatsAppUrl(getPropertyWhatsAppMessage(property.name))}
@@ -41,7 +39,7 @@ export function PropertyCTA({ property }: { property: Property }) {
             variant="outline"
             size="lg"
           >
-            Contactar por WhatsApp
+            Contactar
           </ButtonLink>
         </div>
       </div>

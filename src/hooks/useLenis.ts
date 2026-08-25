@@ -12,7 +12,7 @@ export function useLenis() {
       duration: 1.15,
       smoothWheel: true,
       autoRaf: false,
-      touchMultiplier: 1.2,
+      touchMultiplier: 1,
     })
 
     lenisRef.current = lenis

@@ -5,7 +5,7 @@ import { Container } from '@/components/ui/Container'
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-warm">
+    <footer className="bg-dark text-warm">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:gap-8 md:py-24">
         <div className="md:col-span-5">
           <p className="font-serif text-5xl tracking-[0.12em] md:text-6xl">{site.name.toUpperCase()}</p>
@@ -16,11 +16,11 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-3">
-          <p className="eyebrow text-sand">Navegar</p>
+          <p className="eyebrow text-stone">Navegar</p>
           <ul className="mt-5 flex flex-col gap-3 text-sm">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link to={link.href} className="text-warm/80 transition-colors hover:text-teal-light">
+                <Link to={link.href} className="text-warm/80 transition-colors mouse-hover:text-warm">
                   {link.label}
                 </Link>
               </li>
@@ -29,16 +29,16 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <p className="eyebrow text-sand">Estudio</p>
+          <p className="eyebrow text-stone">Estudio</p>
           <ul className="mt-5 flex flex-col gap-3 text-sm text-warm/80">
             <li>{site.city}</li>
             <li>
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-teal-light">
+              <a href={`mailto:${site.email}`} className="transition-colors mouse-hover:text-warm">
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={`tel:${site.phoneDisplay}`} className="transition-colors hover:text-teal-light">
+              <a href={`tel:${site.phoneDisplay}`} className="transition-colors mouse-hover:text-warm">
                 {site.phoneDisplay}
               </a>
             </li>
@@ -47,7 +47,7 @@ export function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="transition-colors hover:text-teal-light"
+                className="transition-colors mouse-hover:text-warm"
               >
                 WhatsApp
               </a>
