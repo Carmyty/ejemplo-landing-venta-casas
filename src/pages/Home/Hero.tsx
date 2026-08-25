@@ -3,7 +3,8 @@ import { useGSAP } from '@gsap/react'
 import { homeHeroImage, site } from '@/data/site'
 import { ButtonLink } from '@/components/ui/Button'
 import { LazyImage } from '@/components/ui/LazyImage'
-import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { gsap } from '@/lib/gsap'
+import { motion } from '@/lib/animations'
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -11,37 +12,57 @@ export function Hero() {
   useGSAP(
     () => {
       if (!ref.current) return
+      const image = ref.current.querySelector('[data-hero-image] img')
       const label = ref.current.querySelector('[data-hero-label]')
       const heading = ref.current.querySelector('[data-hero-heading]')
       const text = ref.current.querySelector('[data-hero-text]')
       const cta = ref.current.querySelector('[data-hero-cta]')
       const indicator = ref.current.querySelector('[data-hero-scroll]')
 
-      if (prefersReducedMotion()) {
-        gsap.set([label, heading, text, cta, indicator], {
-          clearProps: 'all',
+      const mm = gsap.matchMedia()
+
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set([image, label, heading, text, cta, indicator].filter(Boolean), {
           opacity: 1,
           y: 0,
+          scale: 1,
+          yPercent: 0,
         })
-        return
-      }
+      })
 
-      gsap.set([label, heading, text, cta, indicator], { opacity: 0, y: 18 })
+      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+        playEntrance({ image, label, heading, text, cta, indicator: null })
+      })
 
-      gsap
-        .timeline({ defaults: { ease: 'power3.out' } })
-        .to(label, { opacity: 1, y: 0, duration: 0.7 }, 0.15)
-        .to(heading, { opacity: 1, y: 0, duration: 0.85 }, 0.28)
-        .to(text, { opacity: 1, y: 0, duration: 0.7 }, 0.48)
-        .to(cta, { opacity: 1, y: 0, duration: 0.65 }, 0.62)
-        .to(indicator, { opacity: 1, y: 0, duration: 0.55 }, 0.85)
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        playEntrance({ image, label, heading, text, cta, indicator })
+
+        if (image && ref.current) {
+          gsap.fromTo(
+            image,
+            { yPercent: 0 },
+            {
+              yPercent: motion.parallaxYPercent,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: ref.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.45,
+              },
+            },
+          )
+        }
+      })
+
+      return () => mm.revert()
     },
     { scope: ref },
   )
 
   return (
     <section ref={ref} className="relative h-svh min-h-[640px] overflow-hidden bg-dark">
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden" data-hero-image>
         <LazyImage
           src={homeHeroImage.src}
           alt={homeHeroImage.alt}
@@ -49,7 +70,7 @@ export function Hero() {
           height={homeHeroImage.height}
           priority
           className="h-full w-full"
-          imgClassName="h-full w-full object-cover"
+          imgClassName="h-full w-full object-cover lg:h-[118%] lg:max-w-none"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/45 via-dark/10 to-dark/5" aria-hidden />
@@ -96,4 +117,34 @@ export function Hero() {
       </div>
     </section>
   )
+}
+
+function playEntrance({
+  image,
+  label,
+  heading,
+  text,
+  cta,
+  indicator,
+}: {
+  image: Element | null
+  label: Element | null
+  heading: Element | null
+  text: Element | null
+  cta: Element | null
+  indicator: Element | null
+}) {
+  if (image) gsap.set(image, { scale: motion.imageScale })
+  gsap.set([label, heading, text, cta, indicator].filter(Boolean), { opacity: 0, y: 24 })
+
+  const tl = gsap.timeline({ defaults: { ease: motion.ease } })
+
+  if (image) {
+    tl.to(image, { scale: 1, duration: 1.1, ease: 'power2.out' }, 0)
+  }
+  if (label) tl.to(label, { opacity: 1, y: 0, duration: 0.7 }, 0.16)
+  if (heading) tl.to(heading, { opacity: 1, y: 0, duration: 0.85 }, 0.22)
+  if (text) tl.to(text, { opacity: 1, y: 0, duration: 0.7 }, 0.4)
+  if (cta) tl.to(cta, { opacity: 1, y: 0, duration: 0.65 }, 0.55)
+  if (indicator) tl.to(indicator, { opacity: 1, y: 0, duration: 0.5 }, 0.78)
 }

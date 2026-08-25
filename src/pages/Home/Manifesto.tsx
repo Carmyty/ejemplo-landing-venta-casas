@@ -3,7 +3,8 @@ import { useGSAP } from '@gsap/react'
 import { manifestoImage } from '@/data/site'
 import { Container } from '@/components/ui/Container'
 import { ImageReveal } from '@/components/animations/ImageReveal'
-import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { gsap } from '@/lib/gsap'
+import { motion } from '@/lib/animations'
 
 const lines = [
   'No solo construimos casas.',
@@ -17,23 +18,36 @@ export function Manifesto() {
     () => {
       if (!ref.current) return
       const items = ref.current.querySelectorAll('[data-line]')
-      if (prefersReducedMotion()) {
-        gsap.set(items, { y: 0, opacity: 1 })
-        return
-      }
+      const copy = ref.current.querySelector('[data-reveal]')
+      const mm = gsap.matchMedia()
 
-      gsap.from(items, {
-        y: 48,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: ref.current,
-          start: 'top 78%',
-          once: true,
-        },
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set([items, copy], { y: 0, opacity: 1 })
       })
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const tl = gsap.timeline({
+          defaults: { ease: motion.ease },
+          scrollTrigger: {
+            trigger: ref.current,
+            start: 'top 80%',
+            once: true,
+          },
+        })
+
+        tl.from(items, {
+          y: motion.y,
+          opacity: 0,
+          stagger: motion.stagger,
+          duration: motion.duration,
+        })
+
+        if (copy) {
+          tl.from(copy, { y: motion.y, opacity: 0, duration: 0.75 }, 0.16)
+        }
+      })
+
+      return () => mm.revert()
     },
     { scope: ref },
   )
@@ -52,7 +66,7 @@ export function Manifesto() {
               </span>
             ))}
           </h2>
-          <p className="mt-8 max-w-lg text-base leading-relaxed text-stone md:text-lg">
+          <p data-reveal className="mt-8 max-w-lg text-base leading-relaxed text-stone md:text-lg">
             Cada residencia se diseña como un objeto arquitectónico: proporción, materia y luz al
             servicio de una vida cotidiana más precisa. No acumulamos metros. Componemos espacios.
           </p>

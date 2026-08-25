@@ -41,6 +41,15 @@
     overflow-x: clip;
   }
 
+  body.is-nav-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html:has(body.is-nav-open) {
+    overflow: hidden;
+  }
+
   body.is-nav-open [data-whatsapp-fab] {
     opacity: 0 !important;
     pointer-events: none !important;
