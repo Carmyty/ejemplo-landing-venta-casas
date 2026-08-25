@@ -41,6 +41,12 @@
     overflow-x: clip;
   }
 
+  body.is-nav-open [data-whatsapp-fab] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(0.75rem);
+  }
+
   ::selection {
     background-color: var(--color-charcoal);
     color: var(--color-warm);

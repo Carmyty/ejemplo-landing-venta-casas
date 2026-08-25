@@ -16,10 +16,9 @@ export function PropertyHero({ property }: { property: Property }) {
         imgClassName="h-full w-full object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-dark/25" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-dark/40" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-t from-dark/45 via-dark/10 to-dark/5" aria-hidden />
 
-      <div className="relative z-10 flex min-h-[88svh] flex-col justify-end px-5 pb-16 pt-32 md:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 flex min-h-[88svh] flex-col justify-end px-5 pb-[max(6rem,calc(4rem+env(safe-area-inset-bottom)))] pt-32 md:px-8 md:pb-16 lg:px-12 xl:px-16">
         <p className="eyebrow text-warm/80">Propiedad {property.index}</p>
         <h1 className="mt-4 font-serif text-[clamp(3rem,8vw,7rem)] text-warm">{property.name}</h1>
         <p className="mt-4 max-w-xl text-base text-warm/80 md:text-lg">{property.tagline}</p>

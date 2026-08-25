@@ -26,6 +26,7 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    document.body.classList.toggle('is-nav-open', open)
     if (open) {
       pauseLenis()
     } else {
@@ -33,6 +34,7 @@ export function Navbar() {
     }
     return () => {
       document.body.style.overflow = ''
+      document.body.classList.remove('is-nav-open')
       resumeLenis()
     }
   }, [open])

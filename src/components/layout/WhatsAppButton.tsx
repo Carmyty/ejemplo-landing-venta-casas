@@ -48,8 +48,9 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noreferrer noopener"
       aria-label="Conversar por WhatsApp"
+      data-whatsapp-fab
       className={cn(
-        'group fixed z-50 flex items-center overflow-hidden bg-charcoal text-warm transition-[width,padding,opacity,transform] duration-500',
+        'group fixed z-40 flex items-center overflow-hidden bg-charcoal text-warm transition-[width,padding,opacity,transform] duration-500',
         'right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))]',
         'h-12 w-12 md:right-8 md:bottom-8 md:h-14 md:w-14',
         'md:hover:w-[min(20rem,calc(100vw-4rem))] md:hover:pr-5',

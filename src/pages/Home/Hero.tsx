@@ -52,11 +52,10 @@ export function Hero() {
           imgClassName="h-full w-full object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-dark/25" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-dark/40" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark/45 via-dark/10 to-dark/5" aria-hidden />
       </div>
 
-      <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-10 pt-28 md:px-8 md:pb-20 lg:px-12 xl:px-16">
+      <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-[max(6.5rem,calc(4.5rem+env(safe-area-inset-bottom)))] pt-28 md:px-8 md:pb-20 lg:px-12 xl:px-16">
         <p data-hero-label className="eyebrow text-warm/80">
           {site.name.toUpperCase()}
         </p>
@@ -80,7 +79,7 @@ export function Hero() {
         </p>
 
         <div data-hero-cta className="mt-7 md:mt-8">
-          <ButtonLink to="/propiedades" variant="light" size="lg" arrow className="w-full sm:w-auto">
+          <ButtonLink to="/propiedades" variant="light" size="lg" arrow className="w-[calc(100%-4.75rem)] sm:w-auto">
             Ver propiedades
           </ButtonLink>
         </div>
