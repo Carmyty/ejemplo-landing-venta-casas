@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import { ScrollTrigger, gsap, prefersReducedMotion } from '@/lib/gsap'
+import { registerLenis } from '@/lib/lenis-control'
 
 export function useLenis() {
   const lenisRef = useRef<Lenis | null>(null)
@@ -16,6 +17,7 @@ export function useLenis() {
     })
 
     lenisRef.current = lenis
+    registerLenis(lenis)
     lenis.on('scroll', ScrollTrigger.update)
 
     const tickerCallback = (time: number) => {
@@ -30,6 +32,7 @@ export function useLenis() {
       gsap.ticker.lagSmoothing(500, 33)
       lenis.destroy()
       lenisRef.current = null
+      registerLenis(null)
     }
   }, [])
 

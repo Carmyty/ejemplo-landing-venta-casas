@@ -12,3 +12,15 @@ export function getPropertyBySlug(slug: string): Property | undefined {
 export function getFeaturedProperties(): Property[] {
   return properties
 }
+
+export function getFeaturedProperty(): Property {
+  const featured = properties[0]
+  if (!featured) {
+    throw new Error('No hay propiedades en la colección')
+  }
+  return featured
+}
+
+export function getCollectionProperties(): Property[] {
+  return properties.slice(1)
+}

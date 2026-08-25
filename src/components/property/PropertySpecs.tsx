@@ -7,10 +7,10 @@ export function PropertySpecs({ property }: { property: Property }) {
   const bathroomsIsDecimal = !Number.isInteger(property.bathrooms)
 
   return (
-    <section className="bg-navy py-24 text-warm md:py-32">
+    <section className="bg-dark py-24 text-warm md:py-32">
       <Container>
         <Reveal>
-          <RevealItem as="p" className="eyebrow text-sand">
+          <RevealItem as="p" className="eyebrow text-stone">
             Especificaciones
           </RevealItem>
         </Reveal>
@@ -57,7 +57,7 @@ export function PropertySpecs({ property }: { property: Property }) {
 function Spec({ value, label }: { value: React.ReactNode; label: string }) {
   return (
     <div className="border-t border-warm/15 pt-8">
-      <p className="font-serif text-[clamp(3.5rem,8vw,6rem)] leading-none text-teal-light">{value}</p>
+      <p className="font-serif text-[clamp(3.5rem,8vw,6rem)] leading-none text-warm">{value}</p>
       <p className="mt-4 eyebrow text-warm/60">{label}</p>
     </div>
   )

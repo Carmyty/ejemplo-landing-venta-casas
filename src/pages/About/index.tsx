@@ -36,13 +36,13 @@ export function AboutPage() {
       <section className="pt-28 pb-16 md:pt-36 md:pb-24">
         <Container>
           <Reveal>
-            <RevealItem as="p" className="eyebrow text-teal">
+            <RevealItem as="p" className="eyebrow text-bronze">
               Estudio
             </RevealItem>
-            <RevealItem as="h1" className="mt-5 max-w-4xl font-serif text-[clamp(3rem,8vw,7rem)]">
+            <RevealItem as="h1" className="mt-5 max-w-4xl font-serif text-[clamp(3rem,8vw,7rem)] text-charcoal">
               Arquitectura para una vida más precisa.
             </RevealItem>
-            <RevealItem as="p" className="mt-8 max-w-2xl text-lg leading-relaxed text-slate">
+            <RevealItem as="p" className="mt-8 max-w-2xl text-lg leading-relaxed text-charcoal/70">
               Aurea no construye para el catálogo. Diseña residencias contemporáneas donde la
               espacialidad, la materia y el confort se sostienen mutuamente. Un estudio pequeño, un
               estándar alto.
@@ -59,20 +59,19 @@ export function AboutPage() {
           height={aboutHeroImage.height}
           className="aspect-[16/9] w-full"
           sizes="100vw"
-          withParallax
         />
       </Container>
 
-      <section className="bg-navy py-24 text-warm md:py-32">
+      <section className="bg-dark py-24 text-warm md:py-32">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-sand">Oficio</p>
+            <p className="eyebrow text-stone">Oficio</p>
             <h2 className="mt-4 font-serif text-4xl md:text-5xl">Tres ideas que sostienen cada proyecto.</h2>
           </div>
           <ol className="lg:col-span-7">
             {principles.map((item) => (
               <li key={item.index} className="border-t border-warm/15 py-8 first:border-t-0 first:pt-0">
-                <p className="eyebrow text-teal-light">{item.index}</p>
+                <p className="eyebrow text-bronze">{item.index}</p>
                 <h3 className="mt-3 font-serif text-3xl">{item.title}</h3>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-warm/70">{item.text}</p>
               </li>
@@ -84,7 +83,7 @@ export function AboutPage() {
       <section className="py-24 md:py-32">
         <Container className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-teal">Conversación</p>
+            <p className="eyebrow text-bronze">Conversación</p>
             <h2 className="mt-4 max-w-xl font-serif text-4xl md:text-5xl">
               Si buscas una residencia, empecemos por una visita.
             </h2>

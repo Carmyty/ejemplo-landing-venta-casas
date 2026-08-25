@@ -5,7 +5,7 @@ import type { Property } from '@/types/property'
 
 export function PropertyHero({ property }: { property: Property }) {
   return (
-    <section className="relative min-h-[88svh] overflow-hidden bg-navy">
+    <section className="relative min-h-[88svh] overflow-hidden bg-dark">
       <LazyImage
         src={property.heroImage.src}
         alt={property.heroImage.alt}
@@ -16,10 +16,11 @@ export function PropertyHero({ property }: { property: Property }) {
         imgClassName="h-full w-full object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/30 to-navy/25" />
+      <div className="absolute inset-0 bg-dark/25" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-dark/40" aria-hidden />
 
       <div className="relative z-10 flex min-h-[88svh] flex-col justify-end px-5 pb-16 pt-32 md:px-8 lg:px-12 xl:px-16">
-        <p className="eyebrow text-sand">Propiedad {property.index}</p>
+        <p className="eyebrow text-warm/80">Propiedad {property.index}</p>
         <h1 className="mt-4 font-serif text-[clamp(3rem,8vw,7rem)] text-warm">{property.name}</h1>
         <p className="mt-4 max-w-xl text-base text-warm/80 md:text-lg">{property.tagline}</p>
 
@@ -31,7 +32,7 @@ export function PropertyHero({ property }: { property: Property }) {
         </dl>
 
         <div className="mt-10">
-          <ButtonLink to={`/contacto?propiedad=${property.slug}`} variant="light" size="lg" arrow>
+          <ButtonLink to={`/contacto?propiedad=${property.slug}`} variant="light" size="lg" arrow className="w-full sm:w-auto">
             Solicitar información
           </ButtonLink>
         </div>
@@ -44,7 +45,7 @@ function Spec({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="eyebrow text-warm/55">{label}</dt>
-      <dd className="mt-2 text-xl text-teal-light md:text-2xl">{value}</dd>
+      <dd className="mt-2 text-xl text-warm md:text-2xl">{value}</dd>
     </div>
   )
 }

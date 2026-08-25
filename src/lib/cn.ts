@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import type { PropertyStatus } from '@/types/property'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -28,4 +29,10 @@ export function formatBathrooms(value: number): string {
 
 export function formatArea(value: number): string {
   return new Intl.NumberFormat('es-MX').format(value)
+}
+
+export const propertyStatusLabel: Record<PropertyStatus, string> = {
+  available: 'Disponible',
+  reserved: 'Reservada',
+  sold: 'Vendida',
 }

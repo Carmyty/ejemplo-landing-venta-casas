@@ -23,15 +23,15 @@ export function Manifesto() {
       }
 
       gsap.from(items, {
-        y: 72,
+        y: 48,
         opacity: 0,
         stagger: 0.12,
-        ease: 'none',
+        duration: 1,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: ref.current,
-          start: 'top 75%',
-          end: 'top 28%',
-          scrub: 0.8,
+          start: 'top 78%',
+          once: true,
         },
       })
     },
@@ -42,8 +42,8 @@ export function Manifesto() {
     <section ref={ref} className="relative overflow-hidden bg-warm py-24 md:py-32 lg:py-40">
       <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <p className="eyebrow text-teal">Manifiesto</p>
-          <h2 className="mt-6 max-w-3xl font-serif text-[clamp(2.4rem,6vw,4.8rem)] leading-[0.96] text-navy">
+          <p className="eyebrow text-bronze">Manifiesto</p>
+          <h2 className="mt-6 max-w-3xl font-serif text-[clamp(2.2rem,5.6vw,4.6rem)] leading-[0.96] text-charcoal">
             {lines.map((line) => (
               <span key={line} className="block overflow-hidden pb-2">
                 <span data-line className="block">
@@ -52,7 +52,7 @@ export function Manifesto() {
               </span>
             ))}
           </h2>
-          <p className="mt-8 max-w-lg text-base leading-relaxed text-slate md:text-lg">
+          <p className="mt-8 max-w-lg text-base leading-relaxed text-stone md:text-lg">
             Cada residencia se diseña como un objeto arquitectónico: proporción, materia y luz al
             servicio de una vida cotidiana más precisa. No acumulamos metros. Componemos espacios.
           </p>
@@ -64,7 +64,6 @@ export function Manifesto() {
             alt={manifestoImage.alt}
             width={manifestoImage.width}
             height={manifestoImage.height}
-            withParallax
             className="aspect-[4/5] w-full"
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
