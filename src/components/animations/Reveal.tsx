@@ -15,7 +15,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   useGSAP(
     () => {
       if (!ref.current) return
-      const items = ref.current.querySelectorAll('[data-reveal-item]')
+      const items = ref.current.querySelectorAll('[data-reveal], [data-reveal-item]')
       fadeUp(items.length ? items : ref.current, ref.current, { delay })
     },
     { scope: ref, dependencies: [delay] },
@@ -38,7 +38,7 @@ export function RevealItem({
   as?: 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'li'
 }) {
   return (
-    <Tag data-reveal-item className={className}>
+    <Tag data-reveal data-reveal-item className={className}>
       {children}
     </Tag>
   )

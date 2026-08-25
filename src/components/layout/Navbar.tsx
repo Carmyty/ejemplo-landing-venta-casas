@@ -26,6 +26,7 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    document.documentElement.style.overflow = open ? 'hidden' : ''
     document.body.classList.toggle('is-nav-open', open)
     if (open) {
       pauseLenis()
@@ -34,6 +35,7 @@ export function Navbar() {
     }
     return () => {
       document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
       document.body.classList.remove('is-nav-open')
       resumeLenis()
     }
@@ -52,9 +54,9 @@ export function Navbar() {
     <header
       data-site-nav
       className={cn(
-        'fixed inset-x-0 top-0 z-50 text-charcoal transition-[background-color,color,border-color] duration-500',
+        'fixed inset-x-0 top-0 z-50 text-charcoal transition-[background-color,color,border-color] duration-300',
         scrolled || open
-          ? 'border-b border-charcoal/10 bg-warm text-charcoal'
+          ? 'border-b border-charcoal/10 bg-warm/95 text-charcoal'
           : overHero
             ? 'border-b border-transparent bg-transparent text-warm'
             : 'border-b border-transparent bg-transparent text-charcoal',
@@ -131,13 +133,17 @@ export function Navbar() {
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => {
-    if (!open || prefersReducedMotion()) return
-    const items = document.querySelectorAll('#mobile-menu [data-menu-item]')
-    gsap.fromTo(
-      items,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out', delay: 0.05 },
-    )
+    if (!open) return
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) return
+      const items = document.querySelectorAll('#mobile-menu [data-menu-item]')
+      gsap.fromTo(
+        items,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out' },
+      )
+    })
+    return () => ctx.revert()
   }, [open])
 
   return (

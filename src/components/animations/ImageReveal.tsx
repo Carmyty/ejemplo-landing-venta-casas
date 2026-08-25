@@ -1,9 +1,8 @@
 import { useGSAP } from '@gsap/react'
 import { useRef } from 'react'
-import { imageReveal, parallax } from '@/lib/animations'
+import { imageReveal, lightParallax } from '@/lib/animations'
 import { LazyImage } from '@/components/ui/LazyImage'
 import { cn } from '@/lib/cn'
-import { useIsDesktop } from '@/hooks/useMediaQuery'
 
 interface ImageRevealProps {
   src: string
@@ -27,37 +26,38 @@ export function ImageReveal({
   withParallax = false,
 }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const isDesktop = useIsDesktop()
 
   useGSAP(
     () => {
       if (!ref.current) return
-      const wrapper = ref.current.querySelector('[data-reveal-clip]')
       const image = ref.current.querySelector('img')
-      if (wrapper && image) {
-        imageReveal(wrapper, image, ref.current)
-      }
-      if (withParallax && isDesktop && image) {
-        parallax(image, ref.current, 70)
+      if (!image) return
+
+      imageReveal(image, ref.current)
+
+      if (withParallax) {
+        const mm = lightParallax(image, ref.current)
+        return () => mm?.revert()
       }
     },
-    { scope: ref, dependencies: [isDesktop, withParallax, src] },
+    { scope: ref, dependencies: [withParallax, src] },
   )
 
   return (
-    <div ref={ref} className={cn('overflow-hidden', className)}>
-      <div data-reveal-clip className="h-full w-full">
-        <LazyImage
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={sizes}
-          priority={priority}
-          className="h-full w-full"
-          imgClassName="h-full w-full scale-105 object-cover"
-        />
-      </div>
+    <div ref={ref} data-motion-image className={cn('overflow-hidden', className)}>
+      <LazyImage
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+        priority={priority}
+        className="h-full w-full"
+        imgClassName={cn(
+          'h-full w-full object-cover',
+          withParallax && 'lg:h-[118%] lg:max-w-none',
+        )}
+      />
     </div>
   )
 }

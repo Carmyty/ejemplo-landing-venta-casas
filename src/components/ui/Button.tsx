@@ -46,7 +46,7 @@ interface ButtonLinkProps extends SharedProps {
 }
 
 const baseClass =
-  'group inline-flex items-center justify-center gap-3 rounded-none font-medium tracking-[0.14em] uppercase transition-colors duration-500 touch-manipulation'
+  'group inline-flex items-center justify-center gap-3 rounded-none font-medium tracking-[0.14em] uppercase transition-[color,background-color,border-color] duration-500 touch-manipulation [&>span:first-child]:transition-transform [&>span:first-child]:duration-500 lg:hover:[&>span:first-child]:translate-x-px'
 
 function Content({ children, arrow }: { children: React.ReactNode; arrow?: boolean }) {
   return (
@@ -54,7 +54,7 @@ function Content({ children, arrow }: { children: React.ReactNode; arrow?: boole
       <span>{children}</span>
       {arrow ? (
         <ArrowUpRight
-          className="size-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="size-4 transition-transform duration-500 lg:group-hover:translate-x-0.5 lg:group-hover:-translate-y-0.5"
           strokeWidth={1.5}
           aria-hidden
         />

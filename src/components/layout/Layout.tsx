@@ -19,7 +19,7 @@ export function Layout() {
     window.scrollTo(0, 0)
     const timeout = window.setTimeout(() => {
       ScrollTrigger.refresh()
-    }, 80)
+    }, 120)
     return () => window.clearTimeout(timeout)
   }, [location.pathname, lenisRef])
 
