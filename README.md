@@ -1,6 +1,6 @@
-# Aurea Residencial
+# ejemplo-landing-venta-casas
 
-Demo de presentación inmobiliaria premium (SPA). No es un marketplace: es un brochure digital de residencias.
+Ejemplo de landing publicitaria para venta de casas. Demo premium (SPA), no un marketplace.
 
 ## Tecnologías
 
@@ -26,7 +26,7 @@ Build de producción: `npm run build` (salida en `dist/`).
 
 El repo ya incluye `vercel.json` (build de Vite + rewrite SPA para React Router).
 
-1. En [vercel.com/new](https://vercel.com/new) importa el repositorio de GitHub.
+1. En [vercel.com/new](https://vercel.com/new) importa el repo `ejemplo-landing-venta-casas`.
 2. Framework: **Vite** (se detecta solo).
 3. Build command: `npm run build`
 4. Output: `dist`
