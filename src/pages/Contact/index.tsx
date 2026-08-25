@@ -17,23 +17,23 @@ export function ContactPage() {
     <div className="bg-warm pt-28 pb-24 md:pt-36 md:pb-32">
       <Container className="grid items-start gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="eyebrow text-teal">Contacto</p>
-          <h1 className="mt-5 font-serif text-[clamp(3rem,7vw,5.5rem)]">
+          <p className="eyebrow text-bronze">Contacto</p>
+          <h1 className="mt-5 font-serif text-[clamp(3rem,7vw,5.5rem)] text-charcoal">
             Agenda una visita.
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-slate">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-charcoal/70">
             Completa el formulario o escribe por WhatsApp. Responderemos para coordinar un
             recorrido privado por la residencia de tu interés.
           </p>
-          <ul className="mt-10 space-y-3 text-sm text-navy">
+          <ul className="mt-10 space-y-3 text-sm text-charcoal">
             <li>{site.city}</li>
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-teal">
+              <a href={`mailto:${site.email}`} className="hover:text-bronze">
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={`tel:${site.phoneDisplay}`} className="hover:text-teal">
+              <a href={`tel:${site.phoneDisplay}`} className="hover:text-bronze">
                 {site.phoneDisplay}
               </a>
             </li>
@@ -42,7 +42,7 @@ export function ContactPage() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="hover:text-teal"
+                className="hover:text-bronze"
               >
                 WhatsApp
               </a>

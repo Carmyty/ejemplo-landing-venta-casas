@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { site } from '@/data/site'
 import { getPropertyBySlug } from '@/data/properties'
@@ -14,6 +15,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export function WhatsAppButton() {
   const location = useLocation()
+  const [cover, setCover] = useState(false)
   const slug = location.pathname.startsWith('/propiedades/')
     ? location.pathname.split('/')[2]
     : undefined
@@ -23,23 +25,44 @@ export function WhatsAppButton() {
     : site.whatsapp.defaultMessage
   const href = getWhatsAppUrl(message)
 
+  useEffect(() => {
+    const targets = [document.getElementById('cierre'), document.querySelector('footer')].filter(
+      (node): node is HTMLElement => node instanceof HTMLElement,
+    )
+    if (targets.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setCover(entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0.12))
+      },
+      { threshold: [0, 0.12, 0.25] },
+    )
+
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [location.pathname])
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer noopener"
       aria-label="Conversar por WhatsApp"
+      data-whatsapp-fab
       className={cn(
-        'group fixed right-5 bottom-5 z-50 flex items-center overflow-hidden rounded-none bg-navy text-warm shadow-[0_12px_40px_rgba(11,34,53,0.28)] transition-[width,padding] duration-500 md:right-8 md:bottom-8',
-        'h-14 w-14 hover:w-[min(20rem,calc(100vw-2.5rem))] hover:pr-5',
+        'group fixed z-40 flex items-center overflow-hidden bg-charcoal text-warm transition-[width,padding,opacity,transform] duration-500',
+        'right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))]',
+        'h-12 w-12 md:right-8 md:bottom-8 md:h-14 md:w-14',
+        'md:hover:w-[min(20rem,calc(100vw-4rem))] md:hover:pr-5',
+        'md:focus-visible:w-[min(20rem,calc(100vw-4rem))] md:focus-visible:pr-5',
+        cover && 'pointer-events-none translate-y-3 opacity-0',
       )}
     >
-      <span className="relative flex size-14 shrink-0 items-center justify-center">
-        <span className="absolute inset-2 rounded-full bg-teal/20" aria-hidden />
+      <span className="relative flex size-12 shrink-0 items-center justify-center md:size-14">
         <WhatsAppIcon className="relative size-6" />
       </span>
-      <span className="min-w-0 whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <span className="block text-[0.65rem] tracking-[0.18em] text-sand uppercase">
+      <span className="hidden min-w-0 whitespace-nowrap opacity-0 transition-opacity duration-300 md:block md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+        <span className="block text-[0.65rem] tracking-[0.18em] text-stone uppercase">
           ¿Tienes dudas?
         </span>
         <span className="block text-sm">Hablemos por WhatsApp</span>

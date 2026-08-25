@@ -1,24 +1,15 @@
-import { contactImage } from '@/data/site'
 import { ButtonLink } from '@/components/ui/Button'
-import { LazyImage } from '@/components/ui/LazyImage'
 import { getWhatsAppUrl } from '@/lib/whatsapp'
 
 export function ClosingCTA() {
   return (
-    <section className="relative overflow-hidden min-h-[70vh]">
-      <LazyImage
-        src={contactImage.src}
-        alt={contactImage.alt}
-        width={contactImage.width}
-        height={contactImage.height}
-        className="absolute inset-0 h-full w-full"
-        imgClassName="h-full w-full object-cover"
-        sizes="100vw"
-      />
-      <div className="absolute inset-0 bg-navy/70" />
-      <div className="relative z-10 flex min-h-[70vh] flex-col items-start justify-end px-5 py-20 md:px-8 lg:px-12 xl:px-16">
-        <p className="eyebrow text-sand">Siguiente paso</p>
-        <h2 className="mt-5 max-w-3xl font-serif text-[clamp(2.8rem,8vw,6.5rem)] text-warm">
+    <section
+      id="cierre"
+      className="bg-dark text-warm"
+    >
+      <div className="flex min-h-[70vh] flex-col items-start justify-end px-5 py-20 pb-[max(5rem,calc(2.5rem+env(safe-area-inset-bottom)))] md:px-8 md:py-24 lg:px-12 xl:px-16">
+        <p className="eyebrow text-stone">Siguiente paso</p>
+        <h2 className="mt-5 max-w-3xl font-serif text-[clamp(2.6rem,7.5vw,6.2rem)] text-warm">
           Descubre tu
           <span className="italic"> próximo hogar.</span>
         </h2>
@@ -26,12 +17,12 @@ export function ClosingCTA() {
           Agenda una visita o conversa con el estudio. Cada residencia se presenta con calma, sin
           prisa y con la atención que merece.
         </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink to="/contacto" variant="light" size="lg" arrow>
-            Agenda una visita
+        <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <ButtonLink to="/contacto" variant="light" size="lg" arrow className="w-full sm:w-auto">
+            Agendar visita
           </ButtonLink>
-          <ButtonLink href={getWhatsAppUrl()} external variant="outline" size="lg">
-            Contactar por WhatsApp
+          <ButtonLink href={getWhatsAppUrl()} external variant="outline" size="lg" className="w-full sm:w-auto">
+            WhatsApp
           </ButtonLink>
         </div>
       </div>

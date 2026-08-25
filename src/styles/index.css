@@ -2,18 +2,14 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --color-navy: #0b2235;
-  --color-navy-mid: #102e45;
-  --color-teal: #2e8c9b;
-  --color-teal-light: #42a7b8;
-  --color-warm: #f7f6f3;
-  --color-stone: #e9e8e4;
-  --color-slate: #43505a;
-  --color-sand: #c8b8a6;
+  --color-warm: #f4f1eb;
+  --color-charcoal: #171717;
+  --color-dark: #20201e;
+  --color-stone: #a69f94;
+  --color-bronze: #9b8060;
 
   --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans:
-    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -22,7 +18,7 @@
 @layer base {
   html {
     background-color: var(--color-warm);
-    color: var(--color-navy);
+    color: var(--color-charcoal);
     overflow-x: clip;
   }
 
@@ -33,19 +29,27 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-navy);
+    color: var(--color-charcoal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   #root {
     min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  body.is-nav-open [data-whatsapp-fab] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(0.75rem);
   }
 
   ::selection {
-    background-color: var(--color-teal);
-    color: #fff;
+    background-color: var(--color-charcoal);
+    color: var(--color-warm);
   }
 
   img {
@@ -67,7 +71,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid var(--color-charcoal);
     outline-offset: 3px;
   }
 

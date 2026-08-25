@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container'
 import { LazyImage } from '@/components/ui/LazyImage'
 import { Reveal, RevealItem } from '@/components/animations/Reveal'
 import { cn } from '@/lib/cn'
+import { pauseLenis, resumeLenis } from '@/lib/lenis-control'
 import type { MediaImage } from '@/types/property'
 
 export function PropertyGallery({ images, name }: { images: MediaImage[]; name: string }) {
@@ -25,9 +26,11 @@ export function PropertyGallery({ images, name }: { images: MediaImage[]; name: 
 
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    pauseLenis()
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      resumeLenis()
     }
   }, [active, images.length])
 
@@ -35,7 +38,7 @@ export function PropertyGallery({ images, name }: { images: MediaImage[]; name: 
     <section className="bg-warm py-24 md:py-32">
       <Container>
         <Reveal className="mb-12">
-          <RevealItem as="p" className="eyebrow text-teal">
+          <RevealItem as="p" className="eyebrow text-bronze">
             Galería
           </RevealItem>
           <RevealItem as="h2" className="mt-4 font-serif text-4xl md:text-6xl">
@@ -102,7 +105,7 @@ function Lightbox({
     <AnimatePresence>
       {image && index !== null ? (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/92 p-4 md:p-10"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-dark/92 p-4 md:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

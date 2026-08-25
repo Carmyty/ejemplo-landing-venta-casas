@@ -55,7 +55,7 @@ export function ImageReveal({
           sizes={sizes}
           priority={priority}
           className="h-full w-full"
-          imgClassName="h-full w-full scale-105 object-cover will-change-transform"
+          imgClassName="h-full w-full scale-105 object-cover"
         />
       </div>
     </div>

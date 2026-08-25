@@ -22,6 +22,8 @@ export const navLinks = [
   { label: 'Contacto', href: '/contacto' },
 ] as const
 
+export const headerNavLinks = navLinks.filter((link) => link.href !== '/')
+
 export const brandSpaces = [
   {
     id: 'sala',
