@@ -22,7 +22,7 @@ export function LazyImage({
   priority = false,
 }: LazyImageProps) {
   return (
-    <div className={cn('overflow-hidden bg-stone', className)}>
+    <div className={cn('overflow-hidden bg-canvas', className)}>
       <img
         src={imageSrc(src, priority ? 1920 : 1400)}
         srcSet={imageSrcSet(src)}

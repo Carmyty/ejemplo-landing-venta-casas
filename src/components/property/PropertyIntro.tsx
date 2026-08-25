@@ -8,19 +8,19 @@ export function PropertyIntro({ property }: { property: Property }) {
     <section className="bg-warm py-24 md:py-32">
       <Container className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-6">
-          <RevealItem as="p" className="eyebrow text-teal">
+          <RevealItem as="p" className="eyebrow text-muted">
             {property.location.neighborhood}
           </RevealItem>
           <RevealItem
             as="h2"
-            className="mt-5 font-serif text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.05] text-navy"
+            className="mt-5 font-serif text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.05] text-charcoal"
           >
             {property.description}
           </RevealItem>
-          <RevealItem as="p" className="mt-8 max-w-xl text-base leading-relaxed text-slate">
+          <RevealItem as="p" className="mt-8 max-w-xl text-base leading-relaxed text-muted">
             {property.longDescription}
           </RevealItem>
-          <RevealItem as="p" className="mt-8 text-sm tracking-[0.16em] uppercase text-navy">
+          <RevealItem as="p" className="mt-8 text-sm tracking-[0.16em] uppercase text-charcoal">
             {property.price}
           </RevealItem>
         </Reveal>
@@ -30,7 +30,6 @@ export function PropertyIntro({ property }: { property: Property }) {
             alt={property.introImage.alt}
             width={property.introImage.width}
             height={property.introImage.height}
-            withParallax
             className="aspect-[4/5] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />

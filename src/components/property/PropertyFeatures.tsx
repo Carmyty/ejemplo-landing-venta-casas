@@ -29,10 +29,10 @@ const icons: Record<FeatureIcon, typeof Car> = {
 
 export function PropertyFeatures({ property }: { property: Property }) {
   return (
-    <section className="bg-stone py-24 md:py-32">
+    <section className="bg-canvas py-24 md:py-32">
       <Container>
         <Reveal>
-          <RevealItem as="p" className="eyebrow text-teal">
+          <RevealItem as="p" className="eyebrow text-muted">
             Cualidades
           </RevealItem>
           <RevealItem as="h2" className="mt-4 max-w-xl font-serif text-4xl md:text-6xl">
@@ -40,14 +40,14 @@ export function PropertyFeatures({ property }: { property: Property }) {
           </RevealItem>
         </Reveal>
 
-        <ul className="mt-16 grid gap-px bg-navy/10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid gap-px bg-charcoal/10 sm:grid-cols-2 lg:grid-cols-3">
           {property.features.map((feature) => {
             const Icon = icons[feature.icon]
             return (
-              <li key={feature.id} className="bg-stone p-8 md:p-10">
-                <Icon className="size-5 text-teal" strokeWidth={1.4} aria-hidden />
-                <h3 className="mt-6 font-serif text-2xl text-navy">{feature.label}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate">{feature.description}</p>
+              <li key={feature.id} className="bg-canvas p-8 md:p-10">
+                <Icon className="size-5 text-muted" strokeWidth={1.4} aria-hidden />
+                <h3 className="mt-6 font-serif text-2xl text-charcoal">{feature.label}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{feature.description}</p>
               </li>
             )
           })}

@@ -30,19 +30,21 @@ export function WhatsAppButton() {
       rel="noreferrer noopener"
       aria-label="Conversar por WhatsApp"
       className={cn(
-        'group fixed right-5 bottom-5 z-50 flex items-center overflow-hidden rounded-none bg-navy text-warm shadow-[0_12px_40px_rgba(11,34,53,0.28)] transition-[width,padding] duration-500 md:right-8 md:bottom-8',
-        'h-14 w-14 hover:w-[min(20rem,calc(100vw-2.5rem))] hover:pr-5',
+        'group fixed right-5 z-50 flex size-14 items-center justify-center bg-dark text-warm',
+        'bottom-[max(1.25rem,calc(1rem+env(safe-area-inset-bottom)))] md:right-8',
+        'md:bottom-[max(2rem,calc(1.5rem+env(safe-area-inset-bottom)))]',
+        'md:overflow-hidden md:transition-[width,padding] md:duration-500',
+        'md:w-14 md:pr-0 md:mouse-hover:w-[min(20rem,calc(100vw-4rem))] md:mouse-hover:justify-start md:mouse-hover:pr-5',
       )}
     >
       <span className="relative flex size-14 shrink-0 items-center justify-center">
-        <span className="absolute inset-2 rounded-full bg-teal/20" aria-hidden />
         <WhatsAppIcon className="relative size-6" />
       </span>
-      <span className="min-w-0 whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <span className="block text-[0.65rem] tracking-[0.18em] text-sand uppercase">
+      <span className="hidden min-w-0 whitespace-nowrap opacity-0 transition-opacity duration-300 md:block md:group-hover:opacity-100">
+        <span className="block text-[0.65rem] tracking-[0.18em] text-stone uppercase">
           ¿Tienes dudas?
         </span>
-        <span className="block text-sm">Hablemos por WhatsApp</span>
+        <span className="block text-sm">WhatsApp</span>
       </span>
     </a>
   )
